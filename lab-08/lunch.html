@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Собрать ланч — Ланч на двоих</title>
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="order.css">
+  <script src="delivery.js" defer></script>
+  <script src="render.js" defer></script>
+  <script src="combo.js" defer></script>
+  <script src="api.js" defer></script>
+  <script src="menu.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html">Ланч на двоих</a>
+      <nav aria-label="Основная навигация">
+        <a href="index.html">О нас</a>
+        <a href="lunch.html" id="active" aria-current="page">Собрать ланч</a>
+        <a href="checkout.html">Оформить заказ</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Собрать ланч</h1>
+    <details class="api-settings">
+    <summary>Настройки подключения к API</summary>
+    <form id="api-form"><label>Персональный ключ API<input type="password" name="key" autocomplete="off" required></label>
+      <button type="submit">Подключить</button></form>
+    <p class="hint">Ключ действует в этой вкладке.</p>
+  </details><p id="menu-status" role="status">Загружаем меню…</p>
+    <section class="combos">
+    <h2>Доступные для заказа комбо</h2>
+    <div class="combo-grid">
+    <div class="combo"><figure><img src="assets/icon-soup.png" width="54" height="54" alt=""><figcaption>Суп</figcaption></figure><figure><img src="assets/icon-main-course.png" width="54" height="54" alt=""><figcaption>Главное блюдо</figcaption></figure><figure><img src="assets/icon-salad.png" width="54" height="54" alt=""><figcaption>Салат</figcaption></figure><figure><img src="assets/icon-drink.png" width="54" height="54" alt=""><figcaption>Напиток</figcaption></figure></div>
+    <div class="combo"><figure><img src="assets/icon-soup.png" width="54" height="54" alt=""><figcaption>Суп</figcaption></figure><figure><img src="assets/icon-main-course.png" width="54" height="54" alt=""><figcaption>Главное блюдо</figcaption></figure><figure><img src="assets/icon-drink.png" width="54" height="54" alt=""><figcaption>Напиток</figcaption></figure></div>
+    <div class="combo"><figure><img src="assets/icon-soup.png" width="54" height="54" alt=""><figcaption>Суп</figcaption></figure><figure><img src="assets/icon-salad.png" width="54" height="54" alt=""><figcaption>Салат</figcaption></figure><figure><img src="assets/icon-drink.png" width="54" height="54" alt=""><figcaption>Напиток</figcaption></figure></div>
+    <div class="combo"><figure><img src="assets/icon-main-course.png" width="54" height="54" alt=""><figcaption>Главное блюдо</figcaption></figure><figure><img src="assets/icon-salad.png" width="54" height="54" alt=""><figcaption>Салат</figcaption></figure><figure><img src="assets/icon-drink.png" width="54" height="54" alt=""><figcaption>Напиток</figcaption></figure></div>
+    <div class="combo"><figure><img src="assets/icon-main-course.png" width="54" height="54" alt=""><figcaption>Главное блюдо</figcaption></figure><figure><img src="assets/icon-drink.png" width="54" height="54" alt=""><figcaption>Напиток</figcaption></figure></div>
+    <div class="combo"><figure><img src="assets/icon-dessert.png" width="54" height="54" alt=""><figcaption>Десерт<small>Можно добавить к любому ланчу</small></figcaption></figure></div>
+    </div>
+  </section>
+    <div id="menu">
+    <section class="menu-section" data-category="soup">
+      <h2>Выберите суп</h2>
+      <div class="filters" role="group" aria-label="Фильтры категории"><button type="button" aria-pressed="false" data-kind="fish">рыбный</button><button type="button" aria-pressed="false" data-kind="meat">мясной</button><button type="button" aria-pressed="false" data-kind="veg">вегетарианский</button></div>
+      <div class="menu-grid"></div>
+    </section>
+<section class="menu-section" data-category="main-course">
+      <h2>Выберите главное блюдо</h2>
+      <div class="filters" role="group" aria-label="Фильтры категории"><button type="button" aria-pressed="false" data-kind="fish">рыбное</button><button type="button" aria-pressed="false" data-kind="meat">мясное</button><button type="button" aria-pressed="false" data-kind="veg">вегетарианское</button></div>
+      <div class="menu-grid"></div>
+    </section>
+<section class="menu-section" data-category="salad">
+      <h2>Выберите салат или стартер</h2>
+      <div class="filters" role="group" aria-label="Фильтры категории"><button type="button" aria-pressed="false" data-kind="fish">рыбный</button><button type="button" aria-pressed="false" data-kind="meat">мясной</button><button type="button" aria-pressed="false" data-kind="veg">вегетарианский</button></div>
+      <div class="menu-grid"></div>
+    </section>
+<section class="menu-section" data-category="drink">
+      <h2>Выберите напиток</h2>
+      <div class="filters" role="group" aria-label="Фильтры категории"><button type="button" aria-pressed="false" data-kind="cold">холодный</button><button type="button" aria-pressed="false" data-kind="hot">горячий</button></div>
+      <div class="menu-grid"></div>
+    </section>
+<section class="menu-section" data-category="dessert">
+      <h2>Выберите десерт</h2>
+      <div class="filters" role="group" aria-label="Фильтры категории"><button type="button" aria-pressed="false" data-kind="small">маленькая порция</button><button type="button" aria-pressed="false" data-kind="medium">средняя порция</button><button type="button" aria-pressed="false" data-kind="large">большая порция</button></div>
+      <div class="menu-grid"></div>
+    </section>
+    </div>
+    <div class="checkout-bar" id="checkout-bar" hidden><span>Стоимость заказа <strong></strong></span><a class="button primary" href="checkout.html">Перейти к оформлению</a></div>
+  </main>
+  
+  <footer id="contacts"><div class="wrap">Позвонить нам <a href="tel:+74951234567">+7 (495) 123-45-67</a></div></footer>
+</body>
+</html>

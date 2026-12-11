@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Доставка бизнес-ланчей — Ланч на двоих</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="landing.css">
+  <script src="feedback.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html">Ланч на двоих</a>
+      <nav aria-label="Основная навигация">
+        <a href="index.html">О нас</a>
+        <a href="lunch.html">Собрать ланч</a>
+        <a href="checkout.html">Оформить заказ</a>
+        <a href="orders.html">Заказы</a>
+        <a href="landing.html" id="active" aria-current="page">Доставка</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+  <main class="landing">
+    <section class="container py-4 py-lg-5">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-12 col-lg-6">
+          <h1 class="display-4 fw-bold">Бизнес-ланч с доставкой по Москве</h1>
+          <p class="lead">Соберите обед из супа, горячего, салата и напитка. Привезём домой или в офис с 7:00 до 23:00.</p>
+          <a class="btn btn-lg btn-dark" href="lunch.html">Собрать ланч</a>
+        </div>
+        <div class="col-12 col-lg-6">
+          <img class="img-fluid rounded-4 w-100 landing-photo" src="assets/shrimp_pasta.png" alt="Паста с креветками" width="360" height="360">
+        </div>
+      </div>
+    </section>
+    <section class="container py-4">
+      <h2 class="mb-4">Обед на ваш вкус</h2>
+      <div class="row row-cols-1 row-cols-md-3 g-3">
+        <div class="col"><div class="p-4 border rounded-4 h-100"><h3 class="h5">Пять вариантов комбо</h3><p class="mb-0">Выберите горячее с напитком или добавьте суп и салат.</p></div></div>
+        <div class="col"><div class="p-4 border rounded-4 h-100"><h3 class="h5">Удобное время</h3><p class="mb-0">Закажите ближайшую доставку или укажите время.</p></div></div>
+        <div class="col"><div class="p-4 border rounded-4 h-100"><h3 class="h5">Десерт к обеду</h3><p class="mb-0">Добавьте к любому комбо чизкейк, пахлаву или пончики.</p></div></div>
+      </div>
+    </section>
+    <section class="container py-4">
+      <div class="row align-items-center g-3 rounded-4 bg-body-tertiary p-3 p-md-4 mx-0">
+        <div class="col-12 col-md"><h2 class="h3 mb-2">Что сегодня на обед?</h2><p class="mb-0">Посмотрите меню и выберите своё комбо.</p></div>
+        <div class="col-12 col-md-auto"><a class="btn btn-dark" href="lunch.html">Перейти к меню</a></div>
+      </div>
+    </section>
+    <section class="container py-4">
+      <div class="row g-4">
+        <div class="col-12 col-md-5">
+          <h2 class="h3">Обратная связь</h2>
+          <p>Подскажем, как собрать обед или выбрать время доставки.</p>
+          <p><a href="tel:+74951234567">+7 (495) 123-45-67</a><br><a href="mailto:lunch@example.com">lunch@example.com</a></p>
+        </div>
+        <div class="col-12 col-md-7">
+          <form id="feedback-form">
+            <label class="form-label d-block">Имя<input class="form-control" name="name" autocomplete="name" required></label>
+            <label class="form-label d-block">Email<input class="form-control" type="email" name="email" autocomplete="email" required></label>
+            <label class="form-label d-block">Сообщение<textarea class="form-control" name="message" rows="4" required></textarea></label>
+            <button type="submit" class="btn btn-dark">Открыть письмо</button>
+            <p class="form-text">Форма откроет черновик в вашем почтовом приложении.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contacts"><div class="wrap">Позвонить нам <a href="tel:+74951234567">+7 (495) 123-45-67</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заказы — Ланч на двоих</title>
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="order.css">
+  <script src="render.js" defer></script>
+  <script src="combo.js" defer></script>
+  <script src="delivery.js" defer></script>
+  <script src="api.js" defer></script>
+  <script src="history.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html">Ланч на двоих</a>
+      <nav aria-label="Основная навигация">
+        <a href="index.html">О нас</a>
+        <a href="lunch.html">Собрать ланч</a>
+        <a href="checkout.html">Оформить заказ</a>
+        <a href="orders.html" id="active" aria-current="page">Заказы</a>
+        <a href="landing.html">Доставка</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Заказы</h1>
+    <details class="api-settings">
+    <summary>Настройки подключения к API</summary>
+    <form id="api-form"><label>Персональный ключ API<input type="password" name="key" autocomplete="off" required></label>
+      <button type="submit">Подключить</button></form>
+    <p class="hint">Ключ действует в этой вкладке.</p>
+  </details>
+    <p id="history-status" role="status">Загружаем заказы…</p>
+    <div class="history-scroll">
+      <table id="order-table" hidden>
+        <thead><tr><th scope="col">№</th><th scope="col">Дата оформления</th><th scope="col">Состав заказа</th><th scope="col">Стоимость</th><th scope="col">Время доставки</th><th scope="col">Действия</th></tr></thead>
+        <tbody id="order-rows"></tbody>
+      </table>
+    </div>
+    <dialog id="details-dialog" aria-labelledby="details-dialog-heading">
+    <button type="button" class="close" data-close="" aria-label="Закрыть">×</button>
+    <h2 id="details-dialog-heading">Информация о заказе</h2>
+    <dl class="order-details"></dl><button type="button" data-close="">Ок</button>
+  </dialog>
+    <dialog id="edit-dialog" aria-labelledby="edit-dialog-heading">
+    <button type="button" class="close" data-close="" aria-label="Закрыть">×</button>
+    <h2 id="edit-dialog-heading">Редактирование заказа</h2>
+    <form id="edit-form">
+    <label class="field" for="edit-full_name">Имя<input id="edit-full_name" name="full_name" type="text" autocomplete="name" required></label>
+    <label class="field" for="edit-email">Email<input id="edit-email" name="email" type="email" autocomplete="email" required></label>
+    
+    <label class="field" for="edit-phone">Номер телефона<input id="edit-phone" name="phone" type="tel" autocomplete="tel" required></label>
+    <label class="field" for="edit-delivery_address">Адрес доставки<input id="edit-delivery_address" name="delivery_address" type="text" autocomplete="street-address" required></label>
+    <p class="hint">Доставка осуществляется по Москве.</p>
+    <fieldset>
+      <legend>Время доставки</legend>
+      <label class="choice"><input name="delivery_type" type="radio" value="now" required> Как можно скорее</label>
+      <label class="choice"><input name="delivery_type" type="radio" value="by_time"> К указанному времени</label>
+    </fieldset>
+    <label class="field" for="edit-delivery_time">Укажите время доставки<input id="edit-delivery_time" name="delivery_time" type="time" min="07:00" max="23:00" step="300"></label>
+    <p class="hint">Доступное время доставки с 7:00 до 23:00 с шагом в 5 минут.</p><label class="field" for="edit-comment">Комментарий к заказу<textarea id="edit-comment" name="comment"></textarea></label><div class="actions"><button class="primary" type="submit">Сохранить</button><button type="button" data-close="">Отмена</button></div></form>
+  </dialog>
+    <dialog id="delete-dialog" aria-labelledby="delete-dialog-heading">
+    <button type="button" class="close" data-close="" aria-label="Закрыть">×</button>
+    <h2 id="delete-dialog-heading">Удаление заказа</h2>
+    <form><p></p><div class="actions"><button type="submit" class="primary">Да</button><button type="button" data-close="">Отмена</button></div></form>
+  </dialog>
+  </main>
+  <footer id="contacts"><div class="wrap">Позвонить нам <a href="tel:+74951234567">+7 (495) 123-45-67</a></div></footer>
+</body>
+</html>

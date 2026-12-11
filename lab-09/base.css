@@ -1,0 +1,50 @@
+:root {
+  --ink: #262420;
+  --muted: #605b53;
+  --paper: #fff;
+  --warm: #f1eee9;
+  --accent: #bd472d;
+  --line: #ded9d1;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; color: var(--ink); background: var(--paper); font: 16px/1.5 "Roboto", Arial, sans-serif; }
+[hidden] { display: none !important; }
+.wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); padding-block: 20px; }
+.brand { display: inline-block; font-size: 30px; font-weight: 700; margin-bottom: 12px; }
+nav { display: flex; flex-wrap: wrap; gap: 15px; }
+a { color: inherit; text-underline-offset: .2em; }
+nav a, .brand { text-decoration: none; }
+a:hover, #active { color: var(--accent); }
+main { flex: 1; padding-block: 28px 44px; }
+h1, h2, h3 { line-height: 1.2; margin-top: 0; }
+h1 { font-size: clamp(29px, 5vw, 46px); }
+h2 { font-size: clamp(23px, 4vw, 31px); }
+main section + section { margin-top: 42px; }
+footer { margin-top: auto; padding-block: 24px; color: white; background: var(--ink); }
+.about-image { display: block; width: 650px; max-width: 100%; aspect-ratio: 1.8; object-fit: cover; border-radius: 22px; }
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; margin-bottom: 10px; }
+th, td { padding: .65em; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+button, .button { font: inherit; padding: 10px 24px; border: 1px solid transparent; border-radius: 10px; color: var(--ink); background: var(--warm); cursor: pointer; }
+button:hover, .button:hover { background: #e6ddd3; }
+button:disabled, .button[aria-disabled=true] { opacity: .55; cursor: default; }
+.button { display: inline-block; text-decoration: none; }
+.primary, .primary:hover { color: white; background: var(--accent); }
+.primary:hover { filter: brightness(.9); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 800px) {
+  nav { justify-content: space-between; }
+  .about-image { width: 500px; }
+}
+@media (max-width: 600px) {
+  h1, .brand { text-align: center; }
+  .brand { display: block; }
+  nav { flex-direction: column; align-items: center; font-size: 20px; gap: 8px; }
+  .about-image { width: 100%; }
+  .about-table { font-size: 14px; }
+}
+@media (max-width: 400px) {
+  .wrap { width: calc(100% - 28px); }
+  .about-table { font-size: 12px; }
+}
